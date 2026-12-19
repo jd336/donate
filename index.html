@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Support JDEdit</title>
+  <title>Support open-source projects</title>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -17,7 +17,6 @@
       --line: rgba(16, 24, 40, .10);
       --shadow: 0 24px 70px rgba(16, 24, 40, .12);
       --brand: #0078d4;
-      --brand-dark: #005a9e;
       --wechat: #07c160;
       --alipay: #1677ff;
       --paypal: #003087;
@@ -35,7 +34,6 @@
       --line: rgba(240, 246, 252, .12);
       --shadow: 0 28px 80px rgba(0, 0, 0, .42);
       --brand: #4aa8ff;
-      --brand-dark: #7cc2ff;
     }
 
     * { box-sizing: border-box; }
@@ -91,6 +89,13 @@
       flex: 0 0 auto;
     }
 
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
     .brand-name {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -98,10 +103,25 @@
       font-size: 17px;
     }
 
+    .brand-sub {
+      margin-top: 3px;
+      overflow: hidden;
+      color: var(--muted);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
     .actions { display: flex; align-items: center; gap: 10px; }
 
     .ghost-btn, .theme-btn {
       appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--text);
@@ -110,6 +130,8 @@
       padding: 0 15px;
       font: inherit;
       font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
       backdrop-filter: blur(14px);
       transition: transform .15s ease, border-color .15s ease, background .15s ease;
@@ -122,10 +144,32 @@
       border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
     }
 
+    .ghost-btn:focus-visible, .theme-btn:focus-visible,
+    .copy-btn:focus-visible, .primary-btn:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      outline-offset: 2px;
+    }
+
     .hero {
       text-align: center;
       margin: 24px auto 34px;
-      max-width: 760px;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(14px);
     }
 
     .hero h1 {
@@ -144,6 +188,32 @@
       color: var(--muted);
       font-size: clamp(15px, 2vw, 18px);
       line-height: 1.75;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      backdrop-filter: blur(14px);
+    }
+
+    .chip-dot {
+      color: var(--brand);
+      font-size: 9px;
     }
 
     .grid {
@@ -165,6 +235,16 @@
       box-shadow: var(--shadow);
       backdrop-filter: blur(18px);
       overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 30px 78px rgba(16, 24, 40, .16);
+    }
+
+    [data-theme="dark"] .card:hover {
+      box-shadow: 0 32px 88px rgba(0, 0, 0, .5);
     }
 
     .card::before {
@@ -193,6 +273,7 @@
       background: var(--accent);
       font-weight: 800;
       box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 28%, transparent);
+      flex: 0 0 auto;
     }
 
     .card-title { margin: 0; font-size: 20px; letter-spacing: -.02em; }
@@ -229,9 +310,8 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 16px;
-      padding: 8px 0 18px;
+      gap: 14px;
+      padding: 4px 0 16px;
     }
 
     .email-box {
@@ -293,9 +373,58 @@
     .copy-btn:hover, .primary-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
     .copy-btn:active, .primary-btn:active { transform: translateY(0); }
 
+    .paypal-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: paypal-step;
+      display: grid;
+      gap: 8px;
+    }
+
+    .paypal-steps li {
+      counter-increment: paypal-step;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .paypal-steps li::before {
+      content: counter(paypal-step);
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--paypal) 14%, transparent);
+      color: var(--brand);
+      font-size: 10px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    [data-theme="dark"] .paypal-steps li::before {
+      background: rgba(74, 168, 255, .16);
+      color: var(--brand);
+    }
+
+    .paypal-tip {
+      margin: auto 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
     .notice {
       margin: 22px auto 0;
-      max-width: 820px;
+      max-width: 840px;
       color: var(--muted);
       text-align: center;
       font-size: 13px;
@@ -307,6 +436,12 @@
       text-align: center;
       color: var(--muted);
       font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer a {
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
     }
 
     .modal {
@@ -349,16 +484,16 @@
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    @media (max-width: 940px) {
+      .grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
       .topbar { margin-bottom: 26px; }
       .hero { margin-top: 8px; }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .page { width: min(100% - 22px, 1120px); padding-top: 18px; }
-      .ghost-btn .btn-text { display: none; }
       .ghost-btn { width: 38px; padding: 0; }
+      .ghost-btn .btn-text { display: none; }
       .card { padding: 20px; border-radius: 20px; }
       .hero h1 { font-size: 34px; }
     }
@@ -373,25 +508,34 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">♥</span>
-        <span class="brand-name" id="projectName">Project</span>
+        <span class="brand-copy">
+          <span class="brand-name" id="projectName">jd336</span>
+          <span class="brand-sub" id="brandSub">Open Source</span>
+        </span>
       </div>
       <div class="actions">
-        <a class="ghost-btn" id="backLink" href="#" rel="noopener">
-          <span class="btn-text" data-i18n="back">Back</span>
+        <a class="ghost-btn" id="backLink" href="https://github.com/jd336" rel="noopener">
+          <span aria-hidden="true">←</span>
+          <span class="btn-text" id="backLabel">GitHub</span>
         </a>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
       </div>
     </header>
 
     <section class="hero">
-      <h1 data-i18n="title">Support the project</h1>
+      <span class="eyebrow" id="eyebrow">OPEN SOURCE · SUPPORT</span>
+      <h1 id="heroTitle">Support open-source projects</h1>
       <p id="tagline"></p>
+      <div class="hero-chips" aria-label="Support information">
+        <span class="chip"><span class="chip-dot" aria-hidden="true">●</span><span data-i18n="chipVoluntary">Voluntary support</span></span>
+        <span class="chip"><span class="chip-dot" aria-hidden="true">●</span><span data-i18n="chipDirect">Direct to the author</span></span>
+      </div>
     </section>
 
     <section class="grid" aria-label="Donation methods">
-      <article class="card" style="--accent: var(--wechat);">
+      <article class="card" id="wechatCard" style="--accent: var(--wechat);">
         <div class="card-head">
-          <div class="pay-icon">微</div>
+          <div class="pay-icon"><span id="wechatMark" aria-hidden="true">微</span></div>
           <div>
             <h2 class="card-title" data-i18n="wechat">WeChat Pay</h2>
             <p class="card-subtitle" data-i18n="scanWechat">Scan with WeChat</p>
@@ -403,9 +547,9 @@
         <p class="hint" data-i18n="qrHint">Long-press or scan the QR code to donate.</p>
       </article>
 
-      <article class="card" style="--accent: var(--alipay);">
+      <article class="card" id="alipayCard" style="--accent: var(--alipay);">
         <div class="card-head">
-          <div class="pay-icon">支</div>
+          <div class="pay-icon"><span id="alipayMark" aria-hidden="true">支</span></div>
           <div>
             <h2 class="card-title" data-i18n="alipay">Alipay</h2>
             <p class="card-subtitle" data-i18n="scanAlipay">Scan with Alipay</p>
@@ -417,12 +561,12 @@
         <p class="hint" data-i18n="qrHint">Long-press or scan the QR code to donate.</p>
       </article>
 
-      <article class="card" style="--accent: var(--paypal);">
+      <article class="card" id="paypalCard" style="--accent: var(--paypal);">
         <div class="card-head">
-          <div class="pay-icon">P</div>
+          <div class="pay-icon"><span aria-hidden="true">P</span></div>
           <div>
             <h2 class="card-title">PayPal</h2>
-            <p class="card-subtitle" data-i18n="international">International donation</p>
+            <p class="card-subtitle" data-i18n="paypalSubtitle">International · Send Money</p>
           </div>
         </div>
         <div class="paypal-body">
@@ -430,14 +574,19 @@
             <span class="email-label" data-i18n="paypalAccount">PayPal account</span>
             <div class="email-row">
               <span class="email-value" id="paypalEmail"></span>
-              <button class="copy-btn" id="copyEmail" type="button" data-i18n="copy">Copy</button>
+              <button class="copy-btn" id="copyEmail" type="button"><span data-i18n="copy">Copy</span></button>
             </div>
           </div>
-          <a class="primary-btn" id="paypalButton" href="#" target="_blank" rel="noopener noreferrer" data-i18n="paypalDonate">
-            Donate with PayPal
+          <a class="primary-btn" id="paypalButton" href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="paypalTransfer">Open PayPal to Send Money</span>
           </a>
+          <ol class="paypal-steps">
+            <li><span data-i18n="paypalStep1">Open PayPal and choose Send / Transfer.</span></li>
+            <li><span data-i18n="paypalStep2">Paste the email above as the recipient.</span></li>
+            <li><span data-i18n="paypalStep3">Enter an amount and confirm the transfer.</span></li>
+          </ol>
         </div>
-        <p class="hint" data-i18n="paypalHint">You can also send a payment manually in PayPal using the email above.</p>
+        <p class="paypal-tip" id="paypalHint"></p>
       </article>
     </section>
 
@@ -451,7 +600,7 @@
   <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR code preview">
     <img id="modalImage" alt="QR code enlarged">
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
   <script>
@@ -459,100 +608,205 @@
       "use strict";
 
       var config = window.DONATE_CONFIG || {};
-      var lang = (navigator.language || "en-US").toLowerCase().indexOf("zh") === 0 ? "zh-CN" : "en-US";
+      var params = new URLSearchParams(window.location.search);
+      var requestedLang = (params.get("lang") || "").toLowerCase();
+      var browserLang = (navigator.language || "en-US").toLowerCase();
+      var lang = "en-US";
+      if (requestedLang.indexOf("zh") === 0 || (!requestedLang && browserLang.indexOf("zh") === 0)) {
+        lang = "zh-CN";
+      }
+
       var strings = {
         "zh-CN": {
-          title: "支持这个项目",
-          back: "返回项目",
+          brandBy: "by {owner}",
+          ownerLabel: "{owner} 开源项目",
+          backProject: "返回 {project}",
+          backProfile: "GitHub 主页",
+          eyebrow: "OPEN SOURCE · 自愿支持",
+          titleProject: "支持 {project}",
+          titleGeneric: "支持 {owner} 的开源项目",
+          taglineProject: "如果 {project} 对你有帮助，欢迎请作者喝杯咖啡。",
+          taglineGeneric: "感谢你支持 {owner} 的开源项目。每一份支持都会用于持续维护和改进。",
+          docTitleProject: "支持 {project}",
+          docTitleGeneric: "支持 {owner} 的开源项目",
+          chipVoluntary: "自愿支持",
+          chipDirect: "直接支付给作者",
+          wechatMark: "微",
+          alipayMark: "支",
           wechat: "微信支付",
           alipay: "支付宝",
           scanWechat: "使用微信扫码",
           scanAlipay: "使用支付宝扫码",
           qrHint: "可直接扫码，或在手机上长按二维码识别。",
-          international: "国际用户捐助方式",
+          qrWechatAlt: "{project} 微信支付二维码",
+          qrAlipayAlt: "{project} 支付宝二维码",
+          paypalSubtitle: "国际支持 · 普通转账",
           paypalAccount: "PayPal 收款账户",
           copy: "复制",
           copied: "已复制收款邮箱",
-          paypalDonate: "使用 PayPal 捐助",
-          paypalHint: "也可以在 PayPal 中手动输入上方邮箱完成付款。",
-          notice: "捐助属于自愿行为，不构成购买、服务承诺或功能授权。付款前请确认页面中的收款账户与二维码。",
+          paypalTransfer: "打开 PayPal 转账",
+          paypalStep1: "打开 PayPal，选择“发送/转账”。",
+          paypalStep2: "输入上方邮箱作为收款人。",
+          paypalStep3: "输入金额并确认转账。",
+          paypalHintProject: "请使用 PayPal 普通转账，输入上方邮箱并备注 {project}；不要使用 Donate 捐赠链接。",
+          paypalHintGeneric: "请使用 PayPal 普通转账，输入上方邮箱并备注项目名称；不要使用 Donate 捐赠链接。",
+          noticeProject: "捐助完全自愿，不代表购买 {project} 的任何功能、服务或授权。付款前请确认收款账户与二维码。",
+          noticeGeneric: "捐助完全自愿，不代表购买任何功能、服务或授权。付款前请确认收款账户与二维码。",
           footer: "感谢每一位支持者。"
         },
         "en-US": {
-          title: "Support this project",
-          back: "Project",
+          brandBy: "by {owner}",
+          ownerLabel: "{owner} open source",
+          backProject: "Back to {project}",
+          backProfile: "GitHub profile",
+          eyebrow: "OPEN SOURCE · VOLUNTARY SUPPORT",
+          titleProject: "Support {project}",
+          titleGeneric: "Support {owner}'s open-source projects",
+          taglineProject: "If {project} helps your work, you can support its continued development.",
+          taglineGeneric: "Thank you for supporting {owner}'s open-source projects. Every contribution helps keep them maintained and improving.",
+          docTitleProject: "Support {project}",
+          docTitleGeneric: "Support {owner}'s open-source projects",
+          chipVoluntary: "Voluntary support",
+          chipDirect: "Paid directly to the author",
+          wechatMark: "微",
+          alipayMark: "支",
           wechat: "WeChat Pay",
           alipay: "Alipay",
           scanWechat: "Scan with WeChat",
           scanAlipay: "Scan with Alipay",
           qrHint: "Scan the code, or long-press it on a mobile device.",
-          international: "For international supporters",
+          qrWechatAlt: "{project} WeChat Pay QR code",
+          qrAlipayAlt: "{project} Alipay QR code",
+          paypalSubtitle: "International · Send Money",
           paypalAccount: "PayPal account",
           copy: "Copy",
           copied: "PayPal email copied",
-          paypalDonate: "Donate with PayPal",
-          paypalHint: "You can also send a payment manually in PayPal with the email above.",
-          notice: "Donations are voluntary and do not constitute a purchase, service agreement, or feature license. Always verify the account and QR code before paying.",
+          paypalTransfer: "Open PayPal to Send Money",
+          paypalStep1: "Open PayPal and choose Send / Transfer.",
+          paypalStep2: "Paste the email above as the recipient.",
+          paypalStep3: "Enter an amount and confirm the transfer.",
+          paypalHintProject: "Use a regular PayPal transfer to the email above and add “{project}” as the note. Do not use the PayPal Donate link.",
+          paypalHintGeneric: "Use a regular PayPal transfer to the email above and add the project name as the note. Do not use the PayPal Donate link.",
+          noticeProject: "Support is voluntary and does not purchase any feature, service, or license for {project}. Verify the account and QR code before paying.",
+          noticeGeneric: "Support is voluntary and does not purchase any feature, service, or license. Verify the account and QR code before paying.",
           footer: "Thank you for your support."
         }
       };
       var t = strings[lang];
 
-      function localized(value) {
-        if (!value) return "";
-        if (typeof value === "string") return value;
-        return value[lang] || value["en-US"] || value["zh-CN"] || "";
+      function fmt(template, vars) {
+        return String(template || "").replace(/\{(\w+)\}/g, function (_, key) {
+          return Object.prototype.hasOwnProperty.call(vars, key) ? vars[key] : "";
+        });
       }
 
-      document.documentElement.lang = lang === "zh-CN" ? "zh-CN" : "en";
-      document.title = (config.projectName || "Project") + " · " + (lang === "zh-CN" ? "捐助" : "Donate");
-      document.getElementById("projectName").textContent = config.projectName || "Project";
-      document.getElementById("tagline").textContent = localized(config.tagline);
-      document.getElementById("notice").textContent = localized(config.description) || t.notice;
-      document.getElementById("footerText").textContent = "© " + new Date().getFullYear() + " " + (config.projectName || "Project") + ". " + t.footer;
+      function cleanToken(value, fallback) {
+        var s = String(value || "").trim();
+        if (!/^[A-Za-z0-9_.-]+$/.test(s) || s === "." || s === "..") return fallback;
+        return s.slice(0, 100);
+      }
+
+      function normalizeProject(value) {
+        var s = String(value || "").trim();
+        if (!s) return "";
+        s = s.replace(/^https?:\/\/github\.com\//i, "").replace(/^github\.com\//i, "");
+        s = s.replace(/[?#].*$/, "").replace(/^\/+|\/+$/g, "");
+        if (s.indexOf("/") !== -1) s = s.split("/").filter(Boolean).pop() || "";
+        return cleanToken(s, "");
+      }
+
+      function safeHttpUrl(value) {
+        var s = String(value || "").trim();
+        if (!/^https?:\/\//i.test(s)) return "";
+        try {
+          var u = new URL(s);
+          return (u.protocol === "http:" || u.protocol === "https:") ? u.href : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      var owner = cleanToken(config.githubUser, "jd336");
+      var project = normalizeProject(params.get("project")) ||
+        normalizeProject(params.get("repo")) ||
+        normalizeProject(config.defaultProject);
+      var vars = { owner: owner, project: project || owner };
+      var displayName = project || owner;
+
+      document.documentElement.lang = lang;
+      document.title = project
+        ? fmt(t.docTitleProject, vars)
+        : fmt(t.docTitleGeneric, vars);
+
+      document.getElementById("projectName").textContent = displayName;
+      document.getElementById("brandSub").textContent = project
+        ? fmt(t.brandBy, vars)
+        : fmt(t.ownerLabel, vars);
+      document.getElementById("eyebrow").textContent = t.eyebrow;
+      document.getElementById("heroTitle").textContent = project
+        ? fmt(t.titleProject, vars)
+        : fmt(t.titleGeneric, vars);
+      document.getElementById("tagline").textContent = project
+        ? fmt(t.taglineProject, vars)
+        : fmt(t.taglineGeneric, vars);
+      document.getElementById("notice").textContent = project
+        ? fmt(t.noticeProject, vars)
+        : fmt(t.noticeGeneric, vars);
+      document.getElementById("footerText").textContent =
+        "© " + new Date().getFullYear() + " " + displayName + " · " + t.footer;
 
       document.querySelectorAll("[data-i18n]").forEach(function (node) {
         var key = node.getAttribute("data-i18n");
         if (t[key]) node.textContent = t[key];
       });
+      document.getElementById("wechatMark").textContent = t.wechatMark;
+      document.getElementById("alipayMark").textContent = t.alipayMark;
 
+      var defaultBack = project
+        ? "https://github.com/" + encodeURIComponent(owner) + "/" + encodeURIComponent(project)
+        : "https://github.com/" + encodeURIComponent(owner);
+      var backUrl = safeHttpUrl(params.get("back")) || defaultBack;
       var back = document.getElementById("backLink");
-      if (config.backUrl) {
-        back.href = config.backUrl;
-        var label = localized(config.backLabel);
-        if (label) back.querySelector(".btn-text").textContent = label;
-      } else {
-        back.style.display = "none";
-      }
+      back.href = backUrl;
+      back.target = "_blank";
+      back.rel = "noopener noreferrer";
+      var backLabel = project ? fmt(t.backProject, vars) : t.backProfile;
+      document.getElementById("backLabel").textContent = backLabel;
+      back.title = backLabel;
 
-      function setImage(id, src) {
+      function setImage(id, cardId, src, altText) {
         var img = document.getElementById(id);
         if (src) {
           img.src = src;
+          img.alt = altText;
           img.addEventListener("click", function () {
             document.getElementById("modalImage").src = src;
+            document.getElementById("modalImage").alt = altText;
             document.getElementById("qrModal").classList.add("open");
           });
         } else {
-          img.parentElement.style.display = "none";
+          var card = document.getElementById(cardId);
+          if (card) card.style.display = "none";
         }
       }
-      setImage("wechatQr", config.qr && config.qr.wechat);
-      setImage("alipayQr", config.qr && config.qr.alipay);
+      var qr = config.qr || {};
+      setImage("wechatQr", "wechatCard", qr.wechat, fmt(t.qrWechatAlt, vars));
+      setImage("alipayQr", "alipayCard", qr.alipay, fmt(t.qrAlipayAlt, vars));
 
-      var email = config.paypalEmail || "";
+      var email = String(config.paypalEmail || "").trim();
       document.getElementById("paypalEmail").textContent = email;
+      var copyButton = document.getElementById("copyEmail");
       var paypalButton = document.getElementById("paypalButton");
-      if (config.paypalUrl) {
-        paypalButton.href = config.paypalUrl;
-      } else if (email) {
-        var currency = encodeURIComponent(config.paypalCurrency || "USD");
-        var item = encodeURIComponent(config.paypalItemName || (config.projectName + " Donation"));
-        paypalButton.href = "https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=" +
-          encodeURIComponent(email) + "&currency_code=" + currency + "&item_name=" + item;
+      var paypalHint = document.getElementById("paypalHint");
+      paypalHint.textContent = project
+        ? fmt(t.paypalHintProject, vars)
+        : fmt(t.paypalHintGeneric, vars);
+
+      if (email) {
+        paypalButton.href = safeHttpUrl(config.paypalTransferUrl) ||
+          "https://www.paypal.com/myaccount/transfer/homepage";
       } else {
-        paypalButton.style.display = "none";
-        document.getElementById("copyEmail").style.display = "none";
+        document.getElementById("paypalCard").style.display = "none";
       }
 
       var toast = document.getElementById("toast");
@@ -564,7 +818,7 @@
         toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
       }
 
-      document.getElementById("copyEmail").addEventListener("click", function () {
+      copyButton.addEventListener("click", function () {
         if (!email) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(function () { showToast(t.copied); });
@@ -586,10 +840,11 @@
       });
 
       var themeToggle = document.getElementById("themeToggle");
-      var storageKey = "donate-theme";
+      var storageKey = "jd336-donate-theme";
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         themeToggle.textContent = theme === "dark" ? "☀" : "◐";
+        themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
       }
       var savedTheme = null;
       try { savedTheme = localStorage.getItem(storageKey); } catch (e) {}
